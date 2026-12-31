@@ -70,7 +70,8 @@
   // 每次播放使用独立会话。切换音源或快速连点时，旧回调不能推进新队列。
   const speed = $('speed'), repeats = $('repeats'), gap = $('gap');
   let session = null;
-  const lexicon = createWordPractice({$, el, button, symbol, start, stop, current});
+  const shadow = createRecorder({stopPlayback: stop});
+  const lexicon = createWordPractice({$, el, button, symbol, start, stop, current, shadow});
   function showStatus(message, item) {
     status.textContent = message;
     lexicon.progress(session, message, item);
@@ -179,6 +180,8 @@
     actions.append(button(current()==='us' ? '▶ 美式练习' : letters ? '▶ 字母名' : '▶ 单音',()=>start([t])),
       button('重复跟读',()=>start([t],Number(repeats.value))));
     if (!letters && current()!=='us') actions.append(button('例词 · '+pep[k].word,()=>start([track(k,true)])));
+    const sourceLabel = current()==='us' ? t.detail : `人教社 · 示范${current()==='1' ? '二' : '一'}`;
+    actions.append(shadow.button(t.name, t.url, sourceLabel));
     const link = el('a',t.detail,'muted');
     link.href = t.link; link.target = '_blank'; link.rel = 'noreferrer';
     node.append(actions,link);
@@ -242,7 +245,25 @@
     source = b.dataset.source;
     stop('已切换至'+b.textContent+'。');board();
   };
-  for (const id of ['letters','sounds']) $(id).onclick = () => {
+  const main = document.querySelector('main');
+  const controls = $('speed-control').parentElement;
+  const gapControl = gap.parentElement;
+  const speedControl = $('speed-control');
+  for (const id of ['letters','sounds','basic']) $(id).onclick = () => {
+    const library = id==='basic';
+    stop();
+    main.classList.toggle('library',library);
+    $('basic').setAttribute('aria-pressed',library);
+    main.querySelector('h1').textContent=library ? '基础 1600 词' : '音标跟读室';
+    if (library) {
+      $('sounds').setAttribute('aria-pressed','false');
+      $('letters').setAttribute('aria-pressed','false');
+      $('basic-settings').append(speedControl,gapControl);
+      lexicon.openBasic();
+      return;
+    }
+    controls.prepend(speedControl);
+    repeats.parentElement.after(gapControl);
     letters = id==='letters';slot=0;
     stop(letters ? '字母练习 · Starter Unit 1' : '音标练习 · 点击试听'); board();
   };

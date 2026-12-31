@@ -99,11 +99,12 @@ button,select { padding:8px 10px }
 }
 </style>
 <link rel="stylesheet" href="words.css">
+<link rel="stylesheet" href="recorder.css">
 </head>
 <body>
 <main>
   <header><div><div class="tag">VOWEL BENCH / 英语语音</div><h1>音标跟读室</h1></div>
-    <div class="switch" aria-label="练习内容" role="group"><button id="sounds" aria-pressed="true">音标 48</button><button id="letters" aria-pressed="false">字母 A–Z</button></div>
+    <div class="switch" aria-label="练习内容" role="group"><button id="sounds" aria-pressed="true">音标 48</button><button id="letters" aria-pressed="false">字母 A–Z</button><button id="basic" aria-pressed="false">基础 1600 词</button></div>
   </header>
   <section class="panel" aria-label="发音选择">
     <div class="row spread toolbar">
@@ -117,7 +118,7 @@ button,select { padding:8px 10px }
   <section class="panel practice" aria-label="跟读控制台">
     <div class="row spread"><h2>跟读控制台</h2><p id="status" role="status">点击任一音试听，或直接播放一轮。</p></div>
     <div class="row">
-      <label>播放速度<select id="speed"><option value="1">1.0× 原速</option><option value="0.85">0.85×</option><option value="0.75">0.75×</option></select></label>
+      <label id="speed-control">播放速度<select id="speed"><option value="1">1.0× 原速</option><option value="0.85">0.85×</option><option value="0.75">0.75×</option></select></label>
       <label>重复轮数<select id="repeats"><option value="1">1 次</option><option value="3" selected>3 次</option><option value="5">5 次</option></select></label>
       <label>跟读间隔<select id="gap"><option value="1">1 秒</option><option value="2">2 秒</option><option value="3" selected>3 秒</option><option value="5">5 秒</option></select></label>
       <div class="row actions"><button id="repeat">单音跟读</button><button id="play-all" class="primary">▶ 播放一轮</button><button id="pause" disabled>暂停</button><button id="stop-all" disabled>停止</button></div>
@@ -132,6 +133,26 @@ button,select { padding:8px 10px }
         <button data-mode="pair">词对辨音</button><button data-mode="saved">我的收藏</button>
       </div>
     </div>
+    <section id="basic-tools" hidden aria-label="课标词库筛选">
+      <div class="row basic-stages" role="group" aria-label="学习阶段">
+        <button data-stage="2">小学 · 505</button>
+        <button data-stage="3">初中新增 · 1095</button>
+        <button data-stage="0">全部 · 1600</button>
+      </div>
+      <div class="row basic-query">
+        <input id="basic-search" type="search" placeholder="搜单词、拼写变体或中文释义" aria-label="在当前阶段搜索">
+        <select id="basic-state" aria-label="按学习状态筛选">
+          <option value="all">全部状态</option><option value="new">未掌握</option><option value="known">已掌握</option><option value="saved">已收藏</option>
+        </select>
+        <label><input type="checkbox" id="basic-audio">只看有录音</label>
+        <button id="basic-clear">清除筛选</button>
+      </div>
+      <div class="row spread"><span id="basic-count" class="muted" role="status"></span><a class="muted" href="basic-sources.html" target="_blank" rel="noreferrer">课标与音源出处</a></div>
+      <div class="row spread basic-nav">
+        <div class="row"><button id="basic-prev">上一组</button><select id="basic-page" aria-label="选择词组"></select><button id="basic-next">下一组</button></div>
+        <div class="row" id="basic-settings"></div>
+      </div>
+    </section>
     <p id="word-sub" class="muted sub"></p>
     <div class="word-filters" id="word-filters"></div>
     <div class="row recall">
@@ -150,6 +171,9 @@ button,select { padding:8px 10px }
       <p id="word-state" class="muted" role="status"></p>
     </div>
     <div class="word-list" id="word-list"></div>
+    <div class="row spread" id="basic-footer" hidden>
+      <button id="basic-back">上一组</button><button id="basic-top">回到筛选</button><button id="basic-forward">下一组</button>
+    </div>
     <p class="muted sub">词表按教材常用英式音标归类，非逐条录音转写。点音源标签查出处。播放速度与跟读间隔沿用上方控制台，组合跟读使用人教社单音。<a href="word-sources.html" target="_blank" rel="noreferrer">录音授权与来源</a> · <a href="#board">返回选音</a></p>
   </section>
   <section class="panel" id="extra"><div class="row spread"><h2>美式辨音 · beat / bit</h2><div class="row"><button id="contrast">听两音交替</button><button id="words">听完整词对</button><button id="classic">原版三段跟读</button></div></div>
@@ -161,11 +185,45 @@ button,select { padding:8px 10px }
     <p>美式练习保留 American English Sounds 原录音，一段中可能有多次示范、例词或辅音组合。标出的美式符号用于同词对照，不代表两种口音完全相同。/ɪə/、/eə/、/ʊə/ 不用带 r 的美式单词替代。美国英语中的 /ɚ/ 可单独选听：<button id="rhotic">听 /ɚ/ 词例</button></p>
     <p>人教社录音仅用于本地个人学习。美式音频：<a href="https://americanenglishsounds.net/" target="_blank" rel="noreferrer">American English Sounds</a>，CC BY-NC-SA 4.0。详见 <a href="./SOURCES.md">音源记录</a>。</p>
   </details>
-  <footer><span>Vowel Bench · 真人录音</span><span>本地播放 · 不录音 · 不上传</span></footer>
+  <footer><span>Vowel Bench · 真人示范</span><span>麦克风按需开启 · 录音仅留本机</span></footer>
 </main>
+<dialog id="shadow" aria-labelledby="shadow-title" aria-describedby="shadow-privacy">
+  <div class="shadow-body">
+    <div class="row spread"><h2 id="shadow-title">我来跟读</h2><button id="shadow-close" aria-label="关闭跟读窗口">关闭</button></div>
+    <div class="shadow-target row spread">
+      <div><strong id="shadow-name"></strong><p id="shadow-source" class="muted"></p></div>
+      <button id="shadow-reference" autofocus>▶ 听原声</button>
+    </div>
+    <label class="shadow-input">麦克风<select id="shadow-device"><option value="">系统默认设备</option></select></label>
+    <div class="shadow-note">
+      <p id="shadow-status" role="status"></p>
+      <span id="shadow-level"></span>
+    </div>
+    <div class="row" id="shadow-start">
+      <button id="shadow-auto" class="primary">听原声 → 自动录音</button>
+      <button id="shadow-record">直接录音</button>
+    </div>
+    <button id="shadow-stop" class="stop" hidden>停止</button>
+    <p class="muted">自动模式：示范结束后，看到「正在录音」再开口。停顿约 1 秒后自动对听。建议戴耳机。</p>
+    <div id="shadow-take" hidden>
+      <div class="row spread"><h3>我的发音</h3><small id="shadow-info"></small></div>
+      <div class="row">
+        <button id="shadow-compare" class="primary">▶ 原声 → 我</button>
+        <button id="shadow-replay">只听我的</button>
+        <label>对听 <select id="shadow-rounds"><option value="1">1 轮</option><option value="2">2 轮</option><option value="3">3 轮</option></select></label>
+      </div>
+      <div class="row"><button id="shadow-save">保存到本机</button><button id="shadow-discard">移除当前录音</button></div>
+    </div>
+    <details id="shadow-history"><summary>本项录音记录</summary><div id="shadow-list"></div></details>
+    <p id="shadow-privacy" class="muted">只在开始录音时申请权限。未保存的录音在重录成功或关闭窗口时清除；保存后仅存于此浏览器，不上传。</p>
+  </div>
+</dialog>
 <script src="audio/pep/manifest.js"></script>
 <script src="vocabulary.js"></script>
+<script src="basic-data.js"></script>
+<script src="basic.js"></script>
 <script src="words.js"></script>
+<script src="recorder.js"></script>
 <script src="practice.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 'use strict';
 
-function createWordPractice({$, el, button, symbol, start, stop, current}) {
+function createWordPractice({$, el, button, symbol, start, stop, current, shadow}) {
   const panel = $('word-panel');
   const list = $('word-list');
   const hideIPA = $('hide-ipa'), hideZH = $('hide-zh');
@@ -20,10 +20,14 @@ function createWordPractice({$, el, button, symbol, start, stop, current}) {
     return variants[key] || '';
   }
   let mode = 'a', phones = [], spelling = '', rows = [], active = false;
-  let saved = new Set();
+  const saved = new Set();
+  const basic = createBasicLibrary({$,button,el,saved,show:items=>{cancel();rows=items;render();}});
+  function wordData({id,key}) {
+    return key==='basic' ? basic.records.get(id).data : vocabulary[id];
+  }
   try {
     const values = JSON.parse(localStorage.getItem(storeKey) || '[]');
-    saved = new Set(values.filter(k => Object.hasOwn(vocabulary, k)));
+    for (const id of values) if (Object.hasOwn(vocabulary,id) || basic.records.has(id)) saved.add(id);
   } catch { /* 无本地存储时仍可临时收藏。 */ }
   const target = () => phones[mode === 'b' ? 1 : 0];
   const tabs = [...$('word-tabs').querySelectorAll('button')];
@@ -38,6 +42,7 @@ function createWordPractice({$, el, button, symbol, start, stop, current}) {
       return pairs.map(([left,right]) => [entry(left,a),entry(right,b)]);
     }
     if (mode === 'saved') return [...saved].map(id => {
+      if (!Object.hasOwn(vocabulary,id)) return [entry(id,'basic')];
       const matches = vocabulary[id][4];
       const key = phones.find(k => matches[k]) || Object.keys(matches)[0];
       return [entry(id,key)];
@@ -46,8 +51,15 @@ function createWordPractice({$, el, button, symbol, start, stop, current}) {
   }
   function instructions() {
     const noSound = rows.some(row => row.some(w => !pep[w.key]));
-    const combo = content.value === 'combo';
+    const combo = mode!=='basic' && content.value === 'combo';
+    const playable=rows.flat().filter(w=>wordData(w)[5]).length;
+    $('word-play').disabled = !playable;
     $('sound-times-wrap').hidden = !combo;
+    if (mode==='basic' || mode==='saved') {
+      player.textContent = `当前${mode==='basic'?'组':'列表'} ${rows.length} 词 · ${playable} 条真人录音` +
+        (playable<rows.length?' · 连播跳过暂无录音的词。':' · 点单词试听，点 ↻ 重复跟读。');
+      return;
+    }
     player.textContent = !rows.length ? '没有可播放的单词。' :
       `共 ${rows.length} ${mode === 'pair' ? '组' : '词'} · 点单词试听，点 ↻ 按设置跟读。` +
       (combo ? ' 单音用人教社示范' + (current()==='1' ? '二。' : '一。') + (noSound ? '缺独立音的组合只读词。' : '') : '');
@@ -67,7 +79,8 @@ function createWordPractice({$, el, button, symbol, start, stop, current}) {
     const tracks = [];
     for (const item of items) {
       const {id,key} = item;
-      const [name,,,,,audio] = vocabulary[id];
+      const [name,,,,,audio] = wordData(item);
+      if (!audio) continue;
       const word = itemKey(item);
       if (!preview && content.value === 'combo' && pep[key]) {
         const clip = pep[key].clips[current()==='1' ? 1 : 0];
@@ -91,18 +104,22 @@ function createWordPractice({$, el, button, symbol, start, stop, current}) {
     tabs[3].textContent = '我的收藏 · '+saved.size;
     try { localStorage.setItem(storeKey, JSON.stringify([...saved])); }
     catch { player.textContent = '浏览器不允许存储，收藏仅在本次打开期间保留。'; }
+    if (mode==='basic') basic.savedChanged();
   }
   function rowCard(item, index) {
     const {id,key} = item;
-    const [name,ipa,pos,meaning,matches,[accent]] = vocabulary[id];
-    const [positions] = matches[key];
+    const [name,ipa,pos,meaning,matches,audio] = wordData(item);
+    const [accent,wordUrl,attribution] = audio || [];
+    const positions = matches[key]?.[0] || [];
     const row = el('div','','word-row');
     row.dataset.word = itemKey(item);
     const main = el('div','','word-main');
-    const link = button('',()=>play([item],true));
+    const link = audio ? button('',()=>play([item],true)) : el('strong','');
     link.className = 'word-spelling';
-    link.setAttribute('aria-label','试听 '+name);
-    link.append(el('span','▶','play-icon'));
+    if (audio) {
+      link.setAttribute('aria-label','试听 '+name);
+      link.append(el('span','▶','play-icon'));
+    }
     let run;
     for (let i=0; i<name.length; i++) {
       const tag = positions.includes(i) ? 'mark' : 'span';
@@ -129,16 +146,21 @@ function createWordPractice({$, el, button, symbol, start, stop, current}) {
       show.setAttribute('aria-expanded','false'); main.append(show);
     }
     const controls = el('div','','word-actions');
+    if (audio) controls.append(shadow.button(name, wordUrl, accent));
     const fav = button(saved.has(id) ? '★' : '☆',()=>toggleSaved(id,fav));
     fav.className = 'fav'; fav.setAttribute('aria-label','收藏 '+name);
     fav.setAttribute('aria-pressed',saved.has(id));
     const repeat = button('↻',()=>play([item]));
     repeat.setAttribute('aria-label','跟读 '+name); repeat.title = '按设置跟读';
-    const source = el('a',accent,'word-source');
-    source.href = 'word-sources.html#'+id; source.target='_blank'; source.rel='noreferrer';
-    source.title='查看 '+name+' 的录音出处';
-    controls.append(source,repeat,fav);
+    if (audio) {
+      const source = el('a',accent,'word-source');
+      source.href = attribution || 'word-sources.html#'+id; source.target='_blank'; source.rel='noreferrer';
+      source.title='查看 '+name+' 的录音出处';
+      controls.append(source,repeat);
+    } else controls.append(el('small','暂无录音','word-source'));
+    controls.append(fav);
     row.append(el('span',index,'number'),main,controls);
+    if (key==='basic') basic.decorate(id,main,row);
     return row;
   }
   function render() {
@@ -154,11 +176,12 @@ function createWordPractice({$, el, button, symbol, start, stop, current}) {
         list.append(pair);
       }
     });
-    if (!rows.length) list.append(el('p',mode==='saved' ? '点单词右侧的 ☆ 加入收藏，同一个词只收藏一次。' : '当前两音没有只差这一个音的词对。可以选择 /iː/ 和 /ɪ/，或 /e/ 和 /æ/。','muted'));
+    if (!rows.length) list.append(el('p',mode==='basic' ? '没有匹配的单词。可切到「全部」或清除筛选。' : mode==='saved' ? '点单词右侧的 ☆ 加入收藏，同一个词只收藏一次。' : '当前两音没有只差这一个音的词对。可以选择 /iː/ 和 /ɪ/，或 /e/ 和 /æ/。','muted'));
     for (const id of ['word-play','shuffle','word-reset']) $(id).disabled = !rows.length;
     instructions();
   }
   function filter() {
+    if (mode==='basic') return basic.open();
     cancel();
     rows = scope().filter(([w])=>!spelling || vocabulary[w.id][4][w.key][1]===spelling);
     for (const btn of $('word-filters').children) btn.setAttribute('aria-pressed',btn.value===spelling);
@@ -166,6 +189,17 @@ function createWordPractice({$, el, button, symbol, start, stop, current}) {
   }
   function choose(next) {
     mode=next; spelling='';
+    const library = mode==='basic';
+    $('basic-tools').hidden=$('basic-footer').hidden=!library;
+    $('word-tabs').hidden=library;
+    $('word-filters').hidden=content.hidden=library;
+    if (library) {
+      content.value='word';
+      $('word-title').textContent='课标基础词汇';
+      $('word-sub').textContent='每组 20 词，按课标顺序。音标为主词的英式参考读法，录音口音见词旁标签。';
+      basic.open();
+      return;
+    }
     for (const t of tabs) t.setAttribute('aria-pressed',t.dataset.mode===mode);
     tabs[0].textContent='A '+symbol(phones[0]);tabs[1].textContent='B '+symbol(phones[1]);
     tabs[3].textContent='我的收藏 · '+saved.size;
@@ -214,6 +248,7 @@ function createWordPractice({$, el, button, symbol, start, stop, current}) {
   for (const id of ['word-mode','sound-times','word-times','word-loop']) $(id).onchange=()=>{cancel();instructions();};
   return {
     progress,
+    openBasic() {panel.hidden=false;choose('basic');},
     open(i) {choose(i ? 'b':'a'); $('word-title').focus({preventScroll:true});panel.scrollIntoView();},
     select(letters, pair, slot) {
       panel.hidden=letters; phones=[...pair];
