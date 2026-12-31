@@ -1,0 +1,17 @@
+# 本机环境、编辑器和系统缓存
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+node_modules/
+__pycache__/
+
+# 个人跟读记录，不影响项目自带示范音频
+/recordings/
+/audio/recordings/
