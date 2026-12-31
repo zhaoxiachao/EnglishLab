@@ -1,0 +1,322 @@
+[
+  {
+    "label": "i",
+    "lesson": "https://americanenglishsounds.net/vowels/iy/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/listen-to-iy-.mp3",
+    "file": "i.mp3",
+    "status": "downloaded",
+    "bytes": 315562
+  },
+  {
+    "label": "ih",
+    "lesson": "https://americanenglishsounds.net/vowels/i-2/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/listen-to-i-.mp3",
+    "file": "ih.mp3",
+    "status": "downloaded",
+    "bytes": 261802
+  },
+  {
+    "label": "ay",
+    "lesson": "https://americanenglishsounds.net/vowels/ey/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/stressed-ey-.mp3",
+    "file": "ay.mp3",
+    "status": "downloaded",
+    "bytes": 122461
+  },
+  {
+    "label": "eh",
+    "lesson": "https://americanenglishsounds.net/vowels/e/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/compare_e-i_words2.mp3",
+    "file": "eh.mp3",
+    "status": "downloaded",
+    "bytes": 151316
+  },
+  {
+    "label": "ae",
+    "lesson": "https://americanenglishsounds.net/vowels/ae-sat-past-american-english-sounds/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/listen-to-ae-.mp3",
+    "file": "ae.mp3",
+    "status": "downloaded",
+    "bytes": 193094
+  },
+  {
+    "label": "uh",
+    "lesson": "https://americanenglishsounds.net/vowels/uh/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/listen-to-uh-.mp3",
+    "file": "uh.mp3",
+    "status": "downloaded",
+    "bytes": 272508
+  },
+  {
+    "label": "er",
+    "lesson": "https://americanenglishsounds.net/vowels/er/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/listen-to-er-.mp3",
+    "file": "er.mp3",
+    "status": "downloaded",
+    "bytes": 274478
+  },
+  {
+    "label": "schwa",
+    "lesson": "https://americanenglishsounds.net/vowels/schwa/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/11/schwa-carat_compare-words.mp3",
+    "file": "schwa.mp3",
+    "status": "downloaded",
+    "bytes": 114076
+  },
+  {
+    "label": "schwa-r",
+    "lesson": "https://americanenglishsounds.net/vowels/schwa-r/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/11/schwar_words-1.mp3",
+    "file": "schwa-r.mp3",
+    "status": "downloaded",
+    "bytes": 323185
+  },
+  {
+    "label": "ah",
+    "lesson": "https://americanenglishsounds.net/vowels/a/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/listen-to-a-.mp3",
+    "file": "ah.mp3",
+    "status": "downloaded",
+    "bytes": 256208
+  },
+  {
+    "label": "uw",
+    "lesson": "https://americanenglishsounds.net/vowels/uw/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/11/uw_stressed.mp3",
+    "file": "uw.mp3",
+    "status": "downloaded",
+    "bytes": 51657
+  },
+  {
+    "label": "uu",
+    "lesson": "https://americanenglishsounds.net/vowels/oo/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/compare_oo-uw_words.mp3",
+    "file": "uu.mp3",
+    "status": "downloaded",
+    "bytes": 147087
+  },
+  {
+    "label": "ow",
+    "lesson": "https://americanenglishsounds.net/vowels/ow/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/listen-to-ow-.mp3",
+    "file": "ow.mp3",
+    "status": "downloaded",
+    "bytes": 145663
+  },
+  {
+    "label": "aw",
+    "lesson": "https://americanenglishsounds.net/vowels/o/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2024/08/compare_o-a_words2.mp3",
+    "file": "aw.mp3",
+    "status": "downloaded",
+    "bytes": 216369
+  },
+  {
+    "label": "ai",
+    "lesson": "https://americanenglishsounds.net/vowels/ai-2/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/listen-to-ai-.mp3",
+    "file": "ai.mp3",
+    "status": "downloaded",
+    "bytes": 186272
+  },
+  {
+    "label": "au",
+    "lesson": "https://americanenglishsounds.net/vowels/au/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/listen-to-au-.mp3",
+    "file": "au.mp3",
+    "status": "downloaded",
+    "bytes": 154728
+  },
+  {
+    "label": "oi",
+    "lesson": "https://americanenglishsounds.net/vowels/oi/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/listen-to-oi-.mp3",
+    "file": "oi.mp3",
+    "status": "downloaded",
+    "bytes": 280747
+  },
+  {
+    "label": "b",
+    "lesson": "https://americanenglishsounds.net/consonants/b/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2024/08/b_initial_clusters-1.mp3",
+    "file": "b.mp3",
+    "status": "downloaded",
+    "bytes": 71052
+  },
+  {
+    "label": "p",
+    "lesson": "https://americanenglishsounds.net/consonants/p/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2024/08/p_initial_clusters.mp3",
+    "file": "p.mp3",
+    "status": "downloaded",
+    "bytes": 187662
+  },
+  {
+    "label": "m",
+    "lesson": "https://americanenglishsounds.net/consonants/m/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/listen-to-m-.mp3",
+    "file": "m.mp3",
+    "status": "downloaded",
+    "bytes": 145979
+  },
+  {
+    "label": "w",
+    "lesson": "https://americanenglishsounds.net/consonants/w/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2024/08/w_initial_clusters.mp3",
+    "file": "w.mp3",
+    "status": "downloaded",
+    "bytes": 221935
+  },
+  {
+    "label": "f",
+    "lesson": "https://americanenglishsounds.net/consonants/f/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/03/listen-to-f-.mp3",
+    "file": "f.mp3",
+    "status": "downloaded",
+    "bytes": 282706
+  },
+  {
+    "label": "v",
+    "lesson": "https://americanenglishsounds.net/consonants/v/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/03/listen-to-v-.mp3",
+    "file": "v.mp3",
+    "status": "downloaded",
+    "bytes": 294370
+  },
+  {
+    "label": "th-voiceless",
+    "lesson": "https://americanenglishsounds.net/consonants/th/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2024/08/th_initial_clusters.mp3",
+    "file": "th-voiceless.mp3",
+    "status": "downloaded",
+    "bytes": 77321
+  },
+  {
+    "label": "th-voiced",
+    "lesson": "https://americanenglishsounds.net/consonants/d-2/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/03/listen-to-eth-.mp3",
+    "file": "th-voiced.mp3",
+    "status": "downloaded",
+    "bytes": 157858
+  },
+  {
+    "label": "t",
+    "lesson": "https://americanenglishsounds.net/consonants/t/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2024/08/t_initial_clusters.mp3",
+    "file": "t.mp3",
+    "status": "downloaded",
+    "bytes": 152136
+  },
+  {
+    "label": "d",
+    "lesson": "https://americanenglishsounds.net/consonants/d/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/03/listen-to-d-.mp3",
+    "file": "d.mp3",
+    "status": "downloaded",
+    "bytes": 243139
+  },
+  {
+    "label": "s",
+    "lesson": "https://americanenglishsounds.net/consonants/s/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2024/08/s_initial_clusters.mp3",
+    "file": "s.mp3",
+    "status": "downloaded",
+    "bytes": 207357
+  },
+  {
+    "label": "z",
+    "lesson": "https://americanenglishsounds.net/consonants/z/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/listen-to-z--1.mp3",
+    "file": "z.mp3",
+    "status": "downloaded",
+    "bytes": 217337
+  },
+  {
+    "label": "l",
+    "lesson": "https://americanenglishsounds.net/consonants/l/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/listen-to-l-.mp3",
+    "file": "l.mp3",
+    "status": "downloaded",
+    "bytes": 238235
+  },
+  {
+    "label": "n",
+    "lesson": "https://americanenglishsounds.net/consonants/n/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/listen-to-n-.mp3",
+    "file": "n.mp3",
+    "status": "downloaded",
+    "bytes": 160010
+  },
+  {
+    "label": "r",
+    "lesson": "https://americanenglishsounds.net/consonants/r/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/listen-to-r-.mp3",
+    "file": "r.mp3",
+    "status": "downloaded",
+    "bytes": 161286
+  },
+  {
+    "label": "sh",
+    "lesson": "https://americanenglishsounds.net/consonants/sh/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2024/08/sh_initial_clusters-1.mp3",
+    "file": "sh.mp3",
+    "status": "downloaded",
+    "bytes": 12215
+  },
+  {
+    "label": "zh",
+    "lesson": "https://americanenglishsounds.net/consonants/zh/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/listen-to-zh-.mp3",
+    "file": "zh.mp3",
+    "status": "downloaded",
+    "bytes": 157090
+  },
+  {
+    "label": "ch",
+    "lesson": "https://americanenglishsounds.net/consonants/ch/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2024/08/ch_final_clusters.mp3",
+    "file": "ch.mp3",
+    "status": "downloaded",
+    "bytes": 85646
+  },
+  {
+    "label": "j",
+    "lesson": "https://americanenglishsounds.net/consonants/j/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/03/listen-to-j-.mp3",
+    "file": "j.mp3",
+    "status": "downloaded",
+    "bytes": 158244
+  },
+  {
+    "label": "k",
+    "lesson": "https://americanenglishsounds.net/consonants/k/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/03/listen-to-k-.mp3",
+    "file": "k.mp3",
+    "status": "downloaded",
+    "bytes": 143597
+  },
+  {
+    "label": "g",
+    "lesson": "https://americanenglishsounds.net/consonants/g/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/listen-to-g-.mp3",
+    "file": "g.mp3",
+    "status": "downloaded",
+    "bytes": 174223
+  },
+  {
+    "label": "ng",
+    "lesson": "https://americanenglishsounds.net/consonants/h-2/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/listen-to-ng-.mp3",
+    "file": "ng.mp3",
+    "status": "downloaded",
+    "bytes": 155146
+  },
+  {
+    "label": "h",
+    "lesson": "https://americanenglishsounds.net/consonants/h/",
+    "audio": "https://americanenglishsounds.net/wp-content/uploads/2026/04/listen-to-h-.mp3",
+    "file": "h.mp3",
+    "status": "downloaded",
+    "bytes": 180512
+  }
+]

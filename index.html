@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Bench · 音标与字母跟读</title>
+<style>
+:root { color-scheme:light dark; --paper:#f4f6f2; --ink:#1c302f; --muted:#566b67; --card:#fff; --line:#d6dfd9; --accent:#086d65; --soft:#e0f1eb; --warm:#9f4927; --sand:#fbebdf; --ipa:'Segoe UI','Arial',sans-serif }
+
+@media(prefers-color-scheme:dark) {
+  :root { --paper:#121d1c; --ink:#eaf2ee; --muted:#aac0ba; --card:#1c2a28; --line:#374b47; --accent:#7edac9; --soft:#173f39; --warm:#ffbb91; --sand:#49332a }
+}
+
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.55 'Segoe UI','Microsoft YaHei',sans-serif }
+main { width:min(1080px,94%); margin:28px auto 40px; display:grid; gap:18px }
+main>* { min-width:0 }
+h1,h2,h3,p { margin:0 }
+h1 { font-size:clamp(1.6rem,4vw,2.15rem); letter-spacing:-.04em }
+h2 { font-size:18px }
+small,footer,.muted { color:var(--muted); font-size:13px }
+a { color:var(--accent); text-underline-offset:3px }
+button,select { font:inherit; border:1px solid var(--line); background:var(--card); color:inherit; cursor:pointer; padding:8px 13px; border-radius:10px }
+button:hover:not(:disabled),button[aria-pressed=true] { background:var(--soft); color:var(--accent); border-color:var(--accent) }
+button:disabled { opacity:.5; cursor:not-allowed }
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+button.primary { background:var(--accent); color:var(--card); border-color:var(--accent); font-weight:700 }
+.row,header,footer { display:flex; align-items:center; flex-wrap:wrap; gap:9px }
+.spread,header,footer { justify-content:space-between }
+.tag { font:700 12px/1.4 Consolas,monospace; letter-spacing:.12em; color:var(--accent) }
+.panel,.card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px }
+.switch { display:flex; gap:5px; flex-wrap:wrap }
+.switch button { font-weight:600; font-size:14px }
+.switch button[aria-pressed=true] { background:var(--accent); color:var(--card) }
+.sub { margin:9px 0 14px }
+.slot-b[aria-pressed=true],.tile.b { color:var(--warm); border-color:var(--warm); background:var(--sand) }
+.boards { display:grid; gap:7px }
+.group { display:grid; grid-template-columns:80px 1fr; align-items:center; gap:8px }
+.group h3 { font-size:13px; color:var(--muted); font-weight:500 }
+.keys { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:6px }
+.tile { font:600 21px/1.25 var(--ipa); min-height:48px; padding:5px 1px; position:relative }
+.tile small { display:block; font:11px/1.3 'Microsoft YaHei',sans-serif }
+.tile.missing { border-style:dashed }
+.tile.a { color:var(--accent); border-color:var(--accent); background:var(--soft) }
+.tile.a:before,.tile.b:before { position:absolute; font:700 10px/1 Consolas,monospace; top:5px; left:6px }
+.tile.a:before { content:'A' }
+.tile.b:before { content:'B' }
+.cards { display:grid; grid-template-columns:1fr 1fr; gap:14px }
+.card { border-top:4px solid var(--accent); display:grid; gap:10px; align-content:start }
+.card:nth-child(2) { border-top-color:var(--warm) }
+.card:nth-child(2) .tag,.card:nth-child(2) .symbol { color:var(--warm) }
+.symbol { font:600 44px/1.2 var(--ipa); color:var(--accent) }
+.example { font-size:18px; font-weight:600 }
+.card .muted { overflow-wrap:anywhere }
+.card button { font-size:14px }
+.practice { background:#163e3a; color:#f4fffb; border:0; display:grid; gap:12px }
+.practice label { color:#c5e1db; font-size:13px; display:grid; gap:3px }
+.practice button,.practice select { color:white; background:#24504b; border-color:#52756f; font-size:14px }
+.practice option { color:var(--ink); background:var(--card) }
+.practice .primary { background:#acede0; color:#163e3a }
+.practice button:focus-visible,.practice select:focus-visible { outline-color:#acede0 }
+.practice .row { align-items:end }
+.practice #status { color:#d3f1e9; font-size:14px }
+.practice .actions { margin-left:auto }
+.practice button:hover:not(:disabled) { background:#def7f0; color:#163e3a }
+summary { cursor:pointer; font-weight:600 }
+details p { margin-top:10px }
+footer { border-top:1px solid var(--line); padding-top:14px }
+[hidden] { display:none!important }
+
+@media(max-width:780px) { main { margin-top:15px; gap:12px }
+.group { grid-template-columns:1fr; gap:4px }
+.keys { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.boards { gap:11px }
+.panel,.card { padding:14px }
+.practice .actions { margin-left:0 }
+.cards { grid-template-columns:1fr }
+.tile { font-size:19px }
+.tile.a:before,.tile.b:before { left:3px; top:3px }
+button,select { padding:8px 10px }
+.practice { order:0 }
+.switch { gap:4px }
+.switch button { font-size:13px }
+.symbol { font-size:36px }
+}
+
+@media(min-width:950px) {
+.keys { grid-template-columns:repeat(9,minmax(0,1fr)) }
+}
+
+@media(max-width:780px) {
+.toolbar { position:sticky; top:0; padding:8px 0; background:var(--card); z-index:1 }
+.tile { min-height:44px }
+}
+
+@media(min-width:370px) and (max-width:780px) {
+.keys { grid-template-columns:repeat(5,minmax(0,1fr)) }
+.tile small { font-size:10px }
+}
+</style>
+<link rel="stylesheet" href="words.css">
+</head>
+<body>
+<main>
+  <header><div><div class="tag">VOWEL BENCH / 英语语音</div><h1>音标跟读室</h1></div>
+    <div class="switch" aria-label="练习内容" role="group"><button id="sounds" aria-pressed="true">音标 48</button><button id="letters" aria-pressed="false">字母 A–Z</button></div>
+  </header>
+  <section class="panel" aria-label="发音选择">
+    <div class="row spread toolbar">
+      <div class="switch" role="group" aria-label="选择录音"><button data-source="0" aria-pressed="true">人教社 · 示范一</button><button data-source="1" aria-pressed="false">人教社 · 示范二</button><button data-source="us" aria-pressed="false">美式练习</button></div>
+      <div class="row" role="group" aria-label="选择要更换的对比位置"><button id="slotA" aria-pressed="true">A 练习音</button><button id="slotB" class="slot-b" aria-pressed="false">B 对比音</button></div>
+    </div>
+    <p id="hint" class="muted sub"></p>
+    <div id="board" class="boards"></div>
+    <noscript>需要启用 JavaScript 才能使用本地跟读功能。</noscript>
+  </section>
+  <section class="panel practice" aria-label="跟读控制台">
+    <div class="row spread"><h2>跟读控制台</h2><p id="status" role="status">点击任一音试听，或直接播放一轮。</p></div>
+    <div class="row">
+      <label>播放速度<select id="speed"><option value="1">1.0× 原速</option><option value="0.85">0.85×</option><option value="0.75">0.75×</option></select></label>
+      <label>重复轮数<select id="repeats"><option value="1">1 次</option><option value="3" selected>3 次</option><option value="5">5 次</option></select></label>
+      <label>跟读间隔<select id="gap"><option value="1">1 秒</option><option value="2">2 秒</option><option value="3" selected>3 秒</option><option value="5">5 秒</option></select></label>
+      <div class="row actions"><button id="repeat">单音跟读</button><button id="play-all" class="primary">▶ 播放一轮</button><button id="pause" disabled>暂停</button><button id="stop-all" disabled>停止</button></div>
+    </div>
+  </section>
+  <section class="cards" aria-label="发音对比"><article class="card" id="cardA"></article><article class="card" id="cardB"></article></section>
+  <section class="panel word-panel" id="word-panel" hidden aria-label="音标关联单词">
+    <div class="row spread">
+      <h2 id="word-title" tabindex="-1">关联单词</h2>
+      <div class="row switch" id="word-tabs" role="group" aria-label="单词学习范围">
+        <button data-mode="a">A</button><button data-mode="b">B</button>
+        <button data-mode="pair">词对辨音</button><button data-mode="saved">我的收藏</button>
+      </div>
+    </div>
+    <p id="word-sub" class="muted sub"></p>
+    <div class="word-filters" id="word-filters"></div>
+    <div class="row recall">
+      <label><input type="checkbox" id="hide-ipa">隐藏音标</label>
+      <label><input type="checkbox" id="hide-zh">隐藏中文</label>
+      <button id="shuffle">打乱顺序</button><button id="word-reset">恢复顺序</button>
+    </div>
+    <div class="word-player">
+      <div class="row">
+        <select id="word-mode" aria-label="跟读内容"><option value="word">只读单词</option><option value="combo">音标 + 单词</option></select>
+        <label id="sound-times-wrap" hidden>音标 <select id="sound-times"><option>1</option><option selected>2</option><option>3</option><option>5</option></select> 次</label>
+        <label>单词 <select id="word-times"><option>1</option><option>2</option><option>3</option><option>5</option></select> 次</label>
+        <label><input type="checkbox" id="word-loop">循环</label>
+        <button class="primary" id="word-play">▶ 连续播放</button><button id="word-pause" disabled>暂停</button><button id="word-stop" disabled>停止</button>
+      </div>
+      <p id="word-state" class="muted" role="status"></p>
+    </div>
+    <div class="word-list" id="word-list"></div>
+    <p class="muted sub">词表按教材常用英式音标归类，非逐条录音转写。点音源标签查出处。播放速度与跟读间隔沿用上方控制台，组合跟读使用人教社单音。<a href="word-sources.html" target="_blank" rel="noreferrer">录音授权与来源</a> · <a href="#board">返回选音</a></p>
+  </section>
+  <section class="panel" id="extra"><div class="row spread"><h2>美式辨音 · beat / bit</h2><div class="row"><button id="contrast">听两音交替</button><button id="words">听完整词对</button><button id="classic">原版三段跟读</button></div></div>
+    <p class="muted">原版练习 · beat 的 /i/ 舌位较高，bit 的 /ɪ/ 稍低、稍松。不要只改变时长。这里的按钮始终播放美式录音。三段跟读按 /i/ → /ɪ/ → 词对循环。</p>
+  </section>
+  <details class="panel"><summary>音标、录音和练法说明</summary>
+    <p>先点 A，再选一个音；点 B 选另一个。点“播放一轮”会按 A → B 交替，轮数和间隔可调。只想练一个音，就点“单音跟读”。字母页也能这样练。</p>
+    <p>人教社七上正式单元有 20 个元音和 24 个辅音示范。另列的四组是辅音组合，未收录独立示范。例词与单音分开。字母名来自 Starter Unit 1，不用字母名代替辅音。</p>
+    <p>美式练习保留 American English Sounds 原录音，一段中可能有多次示范、例词或辅音组合。标出的美式符号用于同词对照，不代表两种口音完全相同。/ɪə/、/eə/、/ʊə/ 不用带 r 的美式单词替代。美国英语中的 /ɚ/ 可单独选听：<button id="rhotic">听 /ɚ/ 词例</button></p>
+    <p>人教社录音仅用于本地个人学习。美式音频：<a href="https://americanenglishsounds.net/" target="_blank" rel="noreferrer">American English Sounds</a>，CC BY-NC-SA 4.0。详见 <a href="./SOURCES.md">音源记录</a>。</p>
+  </details>
+  <footer><span>Vowel Bench · 真人录音</span><span>本地播放 · 不录音 · 不上传</span></footer>
+</main>
+<script src="audio/pep/manifest.js"></script>
+<script src="vocabulary.js"></script>
+<script src="words.js"></script>
+<script src="practice.js"></script>
+</body>
+</html>
